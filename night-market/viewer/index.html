@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>夜市攤販大戰 Night Market Duel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="labels"></div>
+
+<div id="top">
+  <div class="score">
+    <span class="nm red" id="nameA">紅方</span>
+    <span class="pips" id="pipsA"></span>
+    <span class="vs" id="gameNo">第 1 局</span>
+    <span class="pips" id="pipsB"></span>
+    <span class="nm blue" id="nameB">藍方</span>
+  </div>
+  <div class="days" id="days"></div>
+  <div class="info"><span id="clock">18:00</span><span id="mix"></span><span id="lost"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+</div>
+
+<div class="panel left" id="pA"></div>
+<div class="panel right" id="pB"></div>
+
+<div id="ticker"></div>
+<div id="chartBox"><div class="t">總資產走勢</div><canvas id="chart" width="300" height="120"></canvas></div>
+
+<div id="ctrl">
+  <button id="bPrev">上一天</button>
+  <button id="bPlay" title="空白鍵">暫停</button>
+  <button id="bNext">下一天</button>
+  <button id="bSound">音樂：開</button>
+  <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+  <select id="selGame"></select>
+  <select id="selReplay"></select>
+  <span class="hint">點一下畫面開啟音樂・拖曳旋轉視角</span>
+</div>
+
+<div id="banner"></div>
+<div id="card"></div>
+<div id="loading">夜市開張準備中…<small id="loadMsg"></small></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

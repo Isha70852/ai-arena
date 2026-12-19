@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src blob:; connect-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>迴轉壽司大胃王 — AI 演算法大賽</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="logo">🍣</span><div><b>迴轉壽司大胃王</b><small>Kaiten Sushi Arena · AI 演算法大賽</small></div></div>
+  <nav id="nav">
+    <button data-page="home">首頁</button>
+    <button data-page="watch">觀戰</button>
+    <button data-page="players">選手</button>
+    <button data-page="play">試玩</button>
+    <button data-page="rules">規則</button>
+  </nav>
+</header>
+
+<main>
+  <section id="page-home" class="page">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>誰是迴轉壽司大胃王？</h1>
+        <p>四個 AI 同桌，一條輸送帶，120 回合。胃只有這麼大、吃完要休息、連吃同色會膩、和牛太燙要等——每個模型各自花 45 分鐘寫出一支機器人，上桌一決勝負。</p>
+        <div class="hero-btns">
+          <button class="primary" data-go="watch">看精彩對局</button>
+          <button data-go="play">貼上你的程式碼來比</button>
+          <button data-go="play" data-human="1">自己下場吃</button>
+        </div>
+      </div>
+    </div>
+    <h2 id="board-title">本屆榜單</h2>
+    <div id="board"></div>
+  </section>
+
+  <section id="page-watch" class="page">
+    <div class="watch-layout">
+      <aside><h3>對局列表</h3><div id="replay-list"></div></aside>
+      <div class="stage-slot"></div>
+    </div>
+  </section>
+
+  <section id="page-players" class="page">
+    <div id="player-grid"></div>
+    <div id="player-detail"></div>
+  </section>
+
+  <section id="page-play" class="page">
+    <div class="play-layout">
+      <div class="play-config">
+        <h3>四個座位</h3>
+        <div id="seat-config"></div>
+        <label class="row">種子 <input id="seed" placeholder="留空 = 隨機"></label>
+        <label class="row">人類節奏
+          <select id="human-mode"><option value="turn">回合制（等我按）</option><option value="real">即時制（每回合 2 秒）</option></select>
+        </label>
+        <button class="primary big" id="start">開吃</button>
+        <div id="play-msg"></div>
+      </div>
+      <div class="play-editor">
+        <div class="editor-bar">
+          <h3>我的程式碼</h3>
+          <span><button id="load-weak">載入範本（路人甲）</button> <button id="load-mid">載入老饕</button> <button id="check-code">檢查</button></span>
+        </div>
+        <textarea id="code" spellcheck="false"></textarea>
+        <p class="hint">格式與規則見「規則」頁。程式在你的瀏覽器裡以 Web Worker 執行，不會上傳。時間限制與正式賽相同。</p>
+      </div>
+    </div>
+    <div id="human-panel" hidden>
+      <div id="human-info"></div>
+      <div class="human-btns">
+        <button data-act="EAT" class="primary">E　吃</button><button data-act="WAIT">W　等</button><button data-act="TEA">T　喝茶</button>
+        <span id="human-count"></span>
+      </div>
+    </div>
+    <div class="stage-slot"></div>
+    <div id="play-result"></div>
+  </section>
+
+  <section id="page-rules" class="page"><article id="rules" class="md"></article></section>
+</main>
+
+<div id="stage-block">
+  <div id="stage-wrap"><canvas id="stage" width="1920" height="1080"></canvas></div>
+  <div id="controls">
+    <button id="c-first" title="回到開頭">⏮</button>
+    <button id="c-prev" title="上一回合（←）">◀</button>
+    <button id="c-play" class="primary" title="播放／暫停（空白鍵）">▶</button>
+    <button id="c-next" title="下一回合（→）">▶|</button>
+    <select id="c-speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select>
+    <input id="c-seek" type="range" min="0" max="100" step="0.01" value="0">
+    <span id="c-label">0 / 120</span>
+    <span class="spacer"></span>
+    <button id="c-shot" title="把目前畫面存成 1920×1080 PNG">截圖</button>
+    <button id="c-rec" title="從頭播放並錄成 MP4 影片（瀏覽器不支援時為 WebM）">錄影</button>
+    <button id="c-save" title="下載這一局的回放 JSON">下載回放</button>
+    <label class="filebtn" title="載入回放 JSON（選手工具或主辦方產生的）">載入回放檔<input id="c-file" type="file" accept=".json" hidden></label>
+  </div>
+</div>
+
+<footer>引擎、機器人與網站皆為純 JavaScript。<a href="?record=1" id="rec-link">錄影模式</a></footer>
+
+<script src="data.js"></script>
+<script src="engine/engine.js"></script>
+<script src="engine/botcheck.js"></script>
+<script src="engine/workerSandbox.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

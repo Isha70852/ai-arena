@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>夜市攤販大戰 Night Market Duel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- 內容安全政策：只能載入本站的檔案、只能連回本站。貼上來的機器人在背景執行緒裡執行，也受這條限制。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>夜市攤販大戰</h1>
+  <p class="sub">寫一支擺攤程式，跟別人的程式一對一比誰賺得多。所有對戰都在你的瀏覽器裡計算，不會上傳任何東西，也不需要把程式交給任何人。</p>
+  <nav id="tabs">
+    <button data-tab="board" class="on">排行榜</button>
+    <button data-tab="watch">觀戰</button>
+    <button data-tab="test">測試我的機器人</button>
+    <button data-tab="manual">手動對戰</button>
+    <button data-tab="rules">規則</button>
+  </nav>
+</header>
+
+<main>
+<!-- 3D 夜市：觀戰與手動對戰共用 -->
+<section id="stage" hidden>
+  <iframe id="viewer" title="夜市重播" allow="autoplay"></iframe>
+</section>
+
+<section id="tab-board" class="tab">
+  <p id="boardMeta" class="muted"></p>
+  <div class="scroll"><table id="board"></table></div>
+  <h2>對戰表</h2>
+  <p class="muted">每一格是「列」對「欄」的勝率（％）。</p>
+  <div class="scroll"><table id="matrix"></table></div>
+  <div id="botDetail" hidden></div>
+</section>
+
+<section id="tab-watch" class="tab" hidden>
+  <div class="row">
+    <label>紅方 <select id="wA"></select></label>
+    <label>藍方 <select id="wB"></select></label>
+    <label>種子 <input id="wSeed" type="number" value="7" min="1" max="999999999"></label>
+    <button id="wDice">隨機種子</button>
+    <button id="wGo" class="primary">開打（五戰三勝）</button>
+    <span id="wMsg" class="muted"></span>
+  </div>
+  <p class="muted">同樣的兩支機器人、同樣的種子，每次都會打出一模一樣的比賽。空白鍵暫停，左右方向鍵換天。</p>
+</section>
+
+<section id="tab-test" class="tab" hidden>
+  <div class="row">
+    <button id="tTemplate">載入範本</button>
+    <label class="file">從檔案載入 <input id="tFile" type="file" accept=".js,text/javascript"></label>
+    <button id="tDownload">下載成 bot.js</button>
+    <span id="tCheck" class="muted"></span>
+  </div>
+  <textarea id="code" spellcheck="false" placeholder="把你的機器人程式碼貼在這裡"></textarea>
+  <div class="row">
+    <span>對手：</span><span id="tOpps" class="chips"></span>
+  </div>
+  <div class="row">
+    <button id="tQuick" class="primary">快速測試（每個對手 6 局）</button>
+    <button id="tFull">完整評分（每個對手 20 局）</button>
+    <button id="tStop" hidden>停止</button>
+    <label>起始種子 <input id="tSeed" type="number" value="1" min="1" max="999999999"></label>
+    <progress id="tProg" value="0" max="1" hidden></progress>
+    <span id="tMsg" class="muted"></span>
+  </div>
+  <div id="tResult"></div>
+</section>
+
+<section id="tab-manual" class="tab" hidden>
+  <div id="mSetup" class="row">
+    <label>對手 <select id="mOpp"></select></label>
+    <label>賽制 <select id="mGames"><option value="1">一局（十天）</option><option value="3">三戰兩勝</option><option value="5">五戰三勝</option></select></label>
+    <label>種子 <input id="mSeed" type="number" min="1" max="999999999"></label>
+    <button id="mDice">隨機種子</button>
+    <button id="mStart" class="primary">開始擺攤</button>
+    <span id="mMsg" class="muted"></span>
+  </div>
+  <div id="mPlay" hidden>
+    <div id="mHead"></div>
+    <div class="cols">
+      <div id="mInfo" class="card"></div>
+      <form id="mForm" class="card" autocomplete="off"></form>
+      <div id="mLast" class="card"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-rules" class="tab" hidden>
+  <p class="muted">這是給參賽者（人或 AI）的完整規格書。<a href="RULES.md" download>下載 RULES.md</a></p>
+  <article id="rules">載入中…</article>
+</section>
+</main>
+
+<footer class="muted" id="foot"></footer>
+
+<script src="engine/engine.js"></script>
+<script src="engine/botcheck.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

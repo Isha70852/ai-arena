@@ -1,0 +1,23 @@
+// 由 publish.js 產生，請改 publish.js 裡的 GAMES
+window.ARENA_GAMES = [
+  {
+    "slug": "sushi",
+    "title": "迴轉壽司大胃王",
+    "en": "Conveyor Sushi Eating Contest",
+    "date": "2026-12",
+    "players": 10,
+    "blurb": "四人同桌搶輸送帶上的壽司，120 回合比誰吃出最高分。十個模型各寫一支機器人上桌。",
+    "video": "",
+    "cover": "covers/sushi.jpg"
+  },
+  {
+    "slug": "night-market",
+    "title": "夜市攤販大戰",
+    "en": "Night Market Duel",
+    "date": "2026-12",
+    "players": 8,
+    "blurb": "兩個攤位對打十天，決定賣什麼、賣多少、進多少貨，還能檢舉對手。",
+    "video": "",
+    "cover": "covers/night-market.jpg"
+  }
+];
