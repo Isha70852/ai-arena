@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 算法大戰</title>
+<link rel="icon" href="data:,">
 <style>
 :root { --bg: #141a28; --panel: #222b42; --line: #3a4764; --text: #e8ecf4; --muted: #9aa7bd; --gold: #e8b53a; }
 * { box-sizing: border-box; }
@@ -48,20 +49,6 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 24
 </main>
 <footer>各比賽的網頁彼此獨立；主辦用的引擎與工具見倉庫的 <a href="source/README.md">source/</a>。</footer>
 <script src="games.js"></script>
-<script>
-(function () {
-  var grid = document.getElementById('grid'), list = window.ARENA_GAMES || [];
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  list.forEach(function (g) {
-    if (!/^[a-z0-9-]+$/.test(g.slug)) return;
-    var a = el('a', 'card'); a.href = g.slug + '/index.html';
-    var c = el('div', 'cover', g.cover ? '' : g.title); if (g.cover && /^covers\/[a-z0-9-]+\.jpg$/.test(g.cover)) c.style.backgroundImage = 'url("' + g.cover + '")';
-    var b = el('div', 'body'); b.appendChild(el('h2', '', g.title)); b.appendChild(el('div', 'en', g.en)); b.appendChild(el('div', '', g.blurb));
-    var m = el('div', 'meta'); m.appendChild(el('span', '', g.date)); m.appendChild(el('span', '', g.players + ' 位選手')); m.appendChild(el('span', 'go', '進入比賽'));
-    b.appendChild(m); a.appendChild(c); a.appendChild(b); grid.appendChild(a);
-  });
-  if (!list.length) grid.appendChild(el('p', '', '還沒有比賽。'));
-})();
-</script>
+<script src="portal.js"></script>
 </body>
 </html>
