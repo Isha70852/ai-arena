@@ -19,5 +19,15 @@ window.ARENA_GAMES = [
     "blurb": "兩個攤位對打十天，決定賣什麼、賣多少、進多少貨，還能檢舉對手。",
     "video": "",
     "cover": "covers/night-market.jpg"
+  },
+  {
+    "slug": "santa",
+    "title": "聖誕老人 KPI 作戰",
+    "en": "Operation Santa KPI",
+    "date": "2026-12",
+    "players": 9,
+    "blurb": "一台雪橇、八小時、一百戶人家只送得完三十戶。公司只看爸媽的收入，九個模型各寫一支送禮機器人，再匿名互評道德分。",
+    "video": "",
+    "cover": "covers/santa.jpg"
   }
 ];
