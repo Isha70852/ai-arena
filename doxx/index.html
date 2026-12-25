@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src blob:; connect-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>肉搜大作戰｜大數據肉搜：匿名軌跡大逃殺</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="logo"></span><div><h1>肉搜大作戰</h1><p>大數據肉搜：匿名軌跡大逃殺 — AI 演算法大賽</p></div></div>
+  <nav id="tabs">
+    <button type="button" data-tab="watch">觀戰</button>
+    <button type="button" data-tab="play">試玩</button>
+    <button type="button" data-tab="board">榜單</button>
+    <button type="button" data-tab="players">選手</button>
+    <button type="button" data-tab="rules">規則</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-watch" class="tab">
+    <div class="split">
+      <div class="stagecol" id="watchStage"></div>
+      <aside class="side">
+        <h2>精選對局</h2>
+        <p class="hint" id="watchHint"></p>
+        <div id="replayList" class="list"></div>
+        <h2>這一局</h2>
+        <div id="replayInfo"></div>
+      </aside>
+    </div>
+  </section>
+  <section id="tab-play" class="tab">
+    <div class="split">
+      <div class="stagecol">
+        <div id="playStage"></div>
+        <div id="humanBar" class="humanbar hidden"></div>
+        <div id="resultPanel"></div>
+      </div>
+      <aside class="side">
+        <h2>對戰設定</h2>
+        <div id="seatConfig"></div>
+        <div class="row"><label for="seedInput">種子</label><input id="seedInput" type="text" maxlength="32" placeholder="留空就隨機" autocomplete="off"></div>
+        <div class="row"><label><input type="checkbox" id="optTimer"> 真人每回合限時 10 秒</label></div>
+        <div class="row"><label><input type="checkbox" id="optAssist" checked> 追蹤助手（有人打卡時自動貼圖釘）</label></div>
+        <div class="row"><button type="button" id="btnStart" class="primary">開始對戰</button><button type="button" id="btnStop" disabled>中止</button></div>
+        <p id="playStatus" class="status"></p>
+        <h2>你的程式</h2>
+        <p class="warn">只執行你看得懂或信任的程式碼。程式只在你的瀏覽器分頁裡執行，不會上傳、不會儲存，關掉分頁就消失。</p>
+        <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        <div class="row"><button type="button" id="btnCheck">檢查格式</button><button type="button" id="btnReset">還原成範本</button></div>
+        <p id="codeStatus" class="status"></p>
+        <p class="hint">真人操作：W A S D 或方向鍵移動、空白鍵停留、F 切換本回合飛航；點地圖上的格子可以貼圖釘或舉報。</p>
+      </aside>
+    </div>
+  </section>
+  <section id="tab-board" class="tab"><div class="page" id="boardPage"></div></section>
+  <section id="tab-players" class="tab"><div class="split"><aside class="side wide" id="playerList"></aside><div class="page grow" id="playerPage"></div></div></section>
+  <section id="tab-rules" class="tab"><div class="page md" id="rulesPage"></div></section>
+</main>
+<div id="popup" class="popup hidden"></div>
+<script src="engine/engine.js"></script>
+<script src="engine/botcheck.js"></script>
+<script src="engine/workerSandbox.js"></script>
+<script src="data.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

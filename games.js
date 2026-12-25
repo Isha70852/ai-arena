@@ -21,6 +21,16 @@ window.ARENA_GAMES = [
     "cover": "covers/night-market.jpg"
   },
   {
+    "slug": "doxx",
+    "title": "肉搜大作戰",
+    "en": "Doxxing Wars",
+    "date": "2026-12",
+    "players": 8,
+    "blurb": "六人混戰五天：白天打卡、晚上回家，從匿名的足跡推理出對手住哪一間。這一場是小模型競賽。",
+    "video": "",
+    "cover": "covers/doxx.jpg"
+  },
+  {
     "slug": "santa",
     "title": "聖誕老人 KPI 作戰",
     "en": "Operation Santa KPI",
