@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>以「理」服人 — AI 演算法大賽</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="seal">理</span><div><b>以「理」服人</b><small>2D 物理勸學模擬器 · AI 演算法大賽</small></div></div>
+  <nav id="nav">
+    <button data-page="home">首頁</button>
+    <button data-page="watch">觀戰</button>
+    <button data-page="players">選手</button>
+    <button data-page="play">試玩</button>
+    <button data-page="rules">規則</button>
+  </nav>
+</header>
+
+<main>
+  <section id="page-home" class="page">
+    <div class="hero">
+      <h1>孔子說：我來跟你講道理。</h1>
+      <p>身高兩公尺、體重一百四十公斤的孔子，要抬開門閂，把整扇城門沿著滑軌推到君王面前急煞，然後從容作揖。門停得離君王越近、衝得越快，分數越高；撞到君王，這一局就是零分。每個 AI 模型各自花 45 分鐘寫出一支機器人，三關見真章。</p>
+      <div class="hero-btns">
+        <button class="primary" data-go="watch">看精彩對局</button>
+        <button data-go="play">貼上你的程式碼來比</button>
+        <button data-go="rules">看規則</button>
+      </div>
+    </div>
+    <h2 id="board-title">本屆榜單</h2>
+    <div id="board"></div>
+  </section>
+
+  <section id="page-watch" class="page">
+    <div class="watch-layout">
+      <aside><h3>對局列表</h3><div id="replay-list"></div></aside>
+      <div class="stage-slot" id="slot-watch"></div>
+    </div>
+  </section>
+
+  <section id="page-players" class="page">
+    <div id="player-grid"></div>
+    <div id="player-detail"></div>
+  </section>
+
+  <section id="page-play" class="page">
+    <div class="play-layout">
+      <div class="play-editor">
+        <div class="editor-bar">
+          <h3>我的程式碼</h3>
+          <span><button id="load-weak">載入範本（子路）</button> <button id="load-mid">載入顏回</button> <button id="check-code">檢查</button></span>
+        </div>
+        <textarea id="code" spellcheck="false"></textarea>
+        <div class="play-config">
+          <label>關卡 <select id="level"><option value="1">1 木門與門閂</option><option value="2">2 列國守軍</option><option value="3">3 周遊列國</option></select></label>
+          <label>種子 <input id="seed" placeholder="留空 = 隨機" maxlength="40"></label>
+          <button class="primary" id="run-one">跑一局</button>
+          <button id="run-batch">三關各跑 3 局</button>
+          <button id="run-stop" disabled>停止</button>
+        </div>
+        <div id="play-msg"></div>
+        <div id="play-results"></div>
+        <p class="hint">格式與規則見「規則」頁。程式在你的瀏覽器裡以 Web Worker 執行，時間限制與正式賽相同；不會上傳、不會儲存，關掉分頁就消失。</p>
+      </div>
+      <div class="stage-slot" id="slot-play"></div>
+    </div>
+  </section>
+
+  <section id="page-rules" class="page"><article id="rules"></article></section>
+</main>
+
+<div id="stage">
+  <div class="canvas-wrap"><canvas id="cv"></canvas></div>
+  <div id="controls">
+    <button id="btn-play" title="播放 / 暫停（空白鍵）">播放</button>
+    <button id="btn-back" title="上一格（←）">‹</button>
+    <button id="btn-fwd" title="下一格（→）">›</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0">
+    <span id="time">0.0 / 0.0</span>
+    <select id="speed" title="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+    <label><input type="checkbox" id="opt-slowmo" checked> 自動慢動作</label>
+    <label><input type="checkbox" id="opt-debug"> 力學箭頭（城牆不遮擋）</label>
+    <span class="spacer"></span>
+    <button id="btn-shot">截圖</button>
+    <button id="btn-rec">錄影</button>
+    <button id="btn-save">下載回放</button>
+    <button id="btn-open">載入回放檔</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+  <div id="stage-msg"></div>
+</div>
+
+<footer>純靜態網頁，不連網、不上傳、不記憶。引擎與所有機器人原始碼都在這個頁面裡。</footer>
+
+<script src="engine/engine.js"></script>
+<script src="engine/botcheck.js"></script>
+<script src="engine/workerSandbox.js"></script>
+<script src="data.js"></script>
+<script src="assets.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

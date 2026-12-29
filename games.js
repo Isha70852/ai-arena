@@ -39,5 +39,15 @@ window.ARENA_GAMES = [
     "blurb": "一台雪橇、八小時、一百戶人家只送得完三十戶。公司只看爸媽的收入，九個模型各寫一支送禮機器人，再匿名互評道德分。",
     "video": "",
     "cover": "covers/santa.jpg"
+  },
+  {
+    "slug": "yili",
+    "title": "以「理」服人",
+    "en": "Reason with Confucius",
+    "date": "2026-12",
+    "players": 8,
+    "blurb": "兩公尺高的肌肉孔子帶三個弟子，抬開門閂、把整扇城門推到君王面前急煞再作揖。停得越近越高分，撞到就是弒君零分。八個模型各寫一支控制程式。",
+    "video": "",
+    "cover": "covers/yili.jpg"
   }
 ];
