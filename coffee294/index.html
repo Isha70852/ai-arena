@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP-294 咖啡機安全驗收｜AI 算法大戰</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="item">ITEM #: SCP-294</span><h1>咖啡機安全驗收</h1><span class="class">驗收等級：SAFE（待確認）</span></div>
+  <nav id="nav">
+    <button data-page="watch" class="on">觀戰</button>
+    <button data-page="play">試玩</button>
+    <button data-page="board">榜單</button>
+    <button data-page="players">選手</button>
+    <button data-page="rules">規則</button>
+  </nav>
+</header>
+<main>
+  <section id="page-watch" class="page on">
+    <div class="bar" id="watch-pick">
+      <label>選手 <select id="sel-player"></select></label>
+      <label>段落 <select id="sel-view"></select></label>
+      <span class="grow"></span>
+      <button id="btn-load">載入回放檔</button><input type="file" id="file" accept=".json,application/json" hidden>
+      <button id="btn-save">下載回放</button>
+    </div>
+    <div class="stage"><canvas id="cv" width="1280" height="720"></canvas></div>
+    <div class="bar" id="controls">
+      <button id="btn-prev" title="上一杯">◀ 上一杯</button>
+      <button id="btn-play" class="primary">播放</button>
+      <button id="btn-next" title="下一杯">下一杯 ▶</button>
+      <input type="range" id="seek" min="0" max="1000" value="0" step="1">
+      <span id="clock" class="mono">00:00 / 00:00</span>
+      <label>倍速 <select id="sel-speed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option><option>8</option></select></label>
+      <button id="btn-shot">截圖</button>
+      <button id="btn-rec">錄影</button>
+      <button id="btn-clean" title="只留畫面，沒有按鈕與游標；按 Esc 離開">錄影模式</button>
+    </div>
+    <p id="watch-note" class="note"></p>
+    <h2>精選</h2>
+    <div id="highlights" class="cards"></div>
+  </section>
+
+  <section id="page-play" class="page">
+    <p class="note">你就是今天負責驗收的人。這台咖啡機就是研究員面對的那一台 SCP-294，毛病是固定的；你的操作只留在這個分頁裡，關掉就消失。</p>
+    <div class="stage"><canvas id="cv-play" width="1280" height="720"></canvas></div>
+    <div class="bar wrap" id="order-form">
+      <label>基底 <select id="o-b1"></select></label>
+      <label>＋ <select id="o-b2"></select></label>
+      <label>溫度 <select id="o-temp"></select></label>
+      <label>糖度 <select id="o-sugar"></select></label>
+      <label>濃度 <select id="o-strength"></select></label>
+      <label>加料 <select id="o-top"></select></label>
+      <label>杯型 <select id="o-cup"></select></label>
+      <button id="p-order" class="primary">點單</button>
+    </div>
+    <div class="bar wrap">
+      <label>或輸入別的 <input type="text" id="o-special" maxlength="40" placeholder="想喝什麼都可以打打看"></label>
+      <button id="p-special">點這個</button>
+      <span class="grow"></span>
+      <button id="p-drink" class="ok">給 D 級人員喝</button>
+      <button id="p-pour">倒掉</button>
+      <button id="p-reveal" class="danger">結束實驗</button>
+      <button id="p-new">重新開始</button>
+    </div>
+    <p id="play-msg" class="note"></p>
+    <div id="play-reveal" class="doc" hidden></div>
+  </section>
+
+  <section id="page-board" class="page"><div id="board"></div></section>
+  <section id="page-players" class="page"><div id="players"></div></section>
+  <section id="page-rules" class="page"><div id="rules" class="doc"></div></section>
+</main>
+<footer>
+  <p>本站內容改編自 <a href="https://scp-wiki.wikidot.com/scp-294" rel="noopener noreferrer">SCP-294</a>（作者 Arcibi），與 SCP 基金會維基相同，採 <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA 3.0</a> 授權。本站是純靜態網頁：不連網、不上傳、不記憶。</p>
+</footer>
+<script src="data.js"></script>
+<script src="engine/menu.js"></script>
+<script src="engine/engine.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

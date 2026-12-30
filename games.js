@@ -1,6 +1,16 @@
 // 由 publish.js 產生，請改 publish.js 裡的 GAMES
 window.ARENA_GAMES = [
   {
+    "slug": "coffee294",
+    "title": "SCP-294 咖啡機安全驗收",
+    "en": "SCP-294 Coffee Machine Safety Test",
+    "date": "2026-12",
+    "players": 10,
+    "blurb": "十位 AI 各有 60 杯實驗機會，要找出咖啡機的致命規律。換你替員工把關，這杯該放行還是攔截？",
+    "video": "",
+    "cover": "covers/coffee294.jpg"
+  },
+  {
     "slug": "sushi",
     "title": "迴轉壽司大胃王",
     "en": "Conveyor Sushi Eating Contest",
